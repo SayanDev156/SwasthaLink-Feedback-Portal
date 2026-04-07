@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwasthaLink | Feedback Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="apple-touch-icon" href="logo.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+      integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+
+    <header class="topbar reveal">
+      <div class="brand-wrap">
+        <div class="logo-shell">
+          <img src="logo.svg" alt="SwasthaLink globe logo" />
+        </div>
+        <div>
+          <p class="kicker">Hackathon Review Hub</p>
+          <h1>SwasthaLink Feedback Console</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="sessionChip" class="session-chip" hidden>
+          <img id="sessionAvatar" class="session-avatar" alt="Signed in user avatar" />
+          <div class="session-copy">
+            <span>Signed in</span>
+            <strong id="sessionName"></strong>
+            <small id="sessionEmail"></small>
+          </div>
+          <button type="button" id="logoutBtn" class="ghost-btn session-logout">Logout</button>
+        </div>
+        <div class="topbar-badges">
+          <span><i class="fa-solid fa-shield-heart"></i> Zero-PHI Focus</span>
+          <span><i class="fa-solid fa-lock"></i> Google Login</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout layout-center">
+      <section id="authPanel" class="panel auth-panel reveal delay-1">
+        <div class="auth-copy">
+          <p class="eyebrow">Secure Access</p>
+          <h2>Sign in with Google to continue</h2>
+          <p>
+            Choose your email account, verify once, and then jump directly into the feedback form.
+          </p>
+
+          <div class="auth-points">
+            <div><i class="fa-solid fa-envelope-open-text"></i> Email-based account selection</div>
+            <div><i class="fa-solid fa-user-shield"></i> Session cookie protection</div>
+            <div><i class="fa-solid fa-arrow-right"></i> Instant redirect to the form</div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <span class="auth-badge">Google Login</span>
+            <h3>Professional review access</h3>
+          </div>
+          <div id="googleButton" class="google-button-shell"></div>
+          <p id="authStatus" class="status auth-status"></p>
+        </div>
+      </section>
+
+      <section id="feedbackPanel" class="panel form-panel reveal delay-2 form-stage" hidden>
+        <div class="form-heading">
+          <p class="eyebrow">SwasthaLink Review Portal</p>
+          <h2>Feedback Form</h2>
+          <p>Share structured feedback that is clear, polished, and ready for showcase use.</p>
+        </div>
+
+        <div class="feature-chips">
+          <span><i class="fa-solid fa-star"></i> Advanced Rating Matrix</span>
+          <span><i class="fa-solid fa-message"></i> Rich Professional Comments</span>
+          <span><i class="fa-solid fa-database"></i> MongoDB Persistence</span>
+          <span><i class="fa-solid fa-mobile-screen-button"></i> Fully Responsive</span>
+        </div>
+
+        <div class="form-note">
+          <i class="fa-solid fa-circle-info"></i>
+          Fields marked with * are required.
+        </div>
+
+        <form id="feedbackForm">
+          <div class="grid two">
+            <label>
+              Reviewer Name *
+              <input type="text" name="reviewerName" required minlength="2" maxlength="80" />
+            </label>
+
+            <label>
+              Reviewer Role *
+              <select name="reviewerRole" required>
+                <option value="">Select role</option>
+                <option value="Judge">Judge</option>
+                <option value="Mentor">Mentor</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Investor">Investor</option>
+                <option value="Student">Student</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="rating-head">
+            <h3>Rating Matrix (1 to 5)</h3>
+            <p>1 = needs major work, 5 = exceptional quality</p>
+          </div>
+
+          <div class="grid rating-grid">
+            <label>
+              Overall Rating *
+              <input type="range" min="1" max="5" value="4" name="overallRating" />
+              <output data-for="overallRating">4</output>
+            </label>
+
+            <label>
+              Innovation *
+              <input type="range" min="1" max="5" value="4" name="innovationRating" />
+              <output data-for="innovationRating">4</output>
+            </label>
+
+            <label>
+              Healthcare Impact *
+              <input type="range" min="1" max="5" value="4" name="impactRating" />
+              <output data-for="impactRating">4</output>
+            </label>
+
+            <label>
+              UX & Accessibility *
+              <input type="range" min="1" max="5" value="4" name="uxRating" />
+              <output data-for="uxRating">4</output>
+            </label>
+
+            <label>
+              Technical Execution *
+              <input type="range" min="1" max="5" value="4" name="technicalRating" />
+              <output data-for="technicalRating">4</output>
+            </label>
+          </div>
+
+          <label>
+            Additional Comments
+            <textarea
+              name="additionalComments"
+              maxlength="1200"
+              placeholder="Any extra insights, suggestions, or launch advice"
+            ></textarea>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" name="consentToShowcase" />
+            I consent to display my feedback in SwasthaLink showcase materials.
+          </label>
+
+          <div class="cta-row">
+            <button type="submit" id="submitBtn">
+              <i class="fa-solid fa-paper-plane"></i>
+              Submit Feedback
+            </button>
+            <button type="button" id="resetBtn" class="ghost-btn">
+              <i class="fa-solid fa-rotate-left"></i>
+              Reset
+            </button>
+          </div>
+
+          <p id="formStatus" class="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer reveal delay-2">
+      <p>Built for SwasthaLink Hackathon Showcase · Designed for judges, mentors, and academic reviewers.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
